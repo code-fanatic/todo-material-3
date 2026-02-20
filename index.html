@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1a1c1e" media="(prefers-color-scheme: dark)">
+    <title>Vanilla JS Todo App</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Open+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="content-wrapper">
+            <div class="header-row">
+                <h1>Todo Tasks App</h1>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 14px; font-weight: 500;">Dark Mode</span>
+                    <label class="switch" title="Toggle Dark Mode">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="input-group">
+                <button id="expand-btn" class="expand-btn">
+                    <span class="material-symbols-rounded">add</span>
+                    <span>Add a new task</span>
+                </button>
+                <div id="input-wrapper" class="input-wrapper" style="display: none;">
+                    <div class="input-fields">
+                        <input type="text" id="todo-input" placeholder="What needs to be done?">
+                        <input type="date" id="date-input" aria-label="Due Date">
+                    </div>
+                    <div class="input-actions">
+                        <button id="cancel-btn" class="cancel-btn" style="padding: 0 16px;">Cancel</button>
+                        <button id="add-btn">Add</button>
+                    </div>
+                </div>
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" onclick="setFilter('all')">All</button>
+                <button class="filter-btn" onclick="setFilter('active')">Active</button>
+                <button class="filter-btn" onclick="setFilter('completed')">Completed</button>
+                <button class="filter-btn" onclick="deleteAll()">Clear All</button>
+            </div>
+            <ul id="todo-list"></ul>
+            <div class="stats-row">
+                <span id="items-left">0 items left</span>
+                <button id="clear-btn" onclick="clearCompleted()">Clear Completed</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" id="modal-title">Edit Task</div>
+            <input type="text" id="edit-input" placeholder="Edit your task...">
+            <input type="date" id="edit-date-input" style="margin-top: 12px; width: 100%; box-sizing: border-box;">
+            <div class="modal-actions">
+                <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+                <button id="save-btn" onclick="saveTaskModal()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="snackbar"></div>
+    <button class="fab" id="fab-btn" aria-label="Add Task"><span class="material-symbols-rounded">add</span></button>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="setFilter('all')" data-filter="all">
+            <span class="material-symbols-rounded">list</span>
+            <span>All</span>
+        </button>
+        <button class="nav-item" onclick="setFilter('active')" data-filter="active">
+            <span class="material-symbols-rounded">check_box_outline_blank</span>
+            <span>Active</span>
+        </button>
+        <button class="nav-item" onclick="setFilter('completed')" data-filter="completed">
+            <span class="material-symbols-rounded">check_circle</span>
+            <span>Done</span>
+        </button>
+    </nav>
+
+    <footer>
+        <p>Made with by <a href="https://github.com/code-fanatic" target="_blank">Shuja ❤</a></p>
+    </footer>
+</body>
+</html>
